@@ -1,0 +1,96 @@
+name: Build Universal iOS & iPadOS IPA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build Unsigned Universal IPA (iPhone + iPad)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies & build 100% offline bundle
+        working-directory: web
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync built web bundle into iOS app resources
+        run: |
+          rm -rf ios/Kimya12App/Resources/www
+          mkdir -p ios/Kimya12App/Resources/www
+          cp -R web/dist/. ios/Kimya12App/Resources/www/
+          test -f ios/Kimya12App/Resources/www/index.html
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Universal iPhone + iPad Release .app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project Kimya12.xcodeproj \
+            -scheme Kimya12 \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$PWD/build-ios" \
+            build
+
+      - name: Package Kimya12-Kurdistan-iOS-iPadOS.ipa
+        run: |
+          rm -rf build-ipa
+          mkdir -p build-ipa/Payload
+          cp -R ios/build-ios/Kimya12.app build-ipa/Payload/
+          test -f build-ipa/Payload/Kimya12.app/www/index.html
+          (cd build-ipa && zip -qr ../Kimya12-Kurdistan-iOS-iPadOS.ipa Payload)
+          ls -lh Kimya12-Kurdistan-iOS-iPadOS.ipa
+
+      - name: Upload IPA build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kimya12-Kurdistan-iOS-iPadOS-IPA
+          path: Kimya12-Kurdistan-iOS-iPadOS.ipa
+          retention-days: 90
+
+      - name: Create or update GitHub Release (v1.0.0-ios)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0-ios"
+          TITLE="Kimya 12 Kurdistan v1.0.0 — iOS/iPadOS IPA & Android APK"
+          NOTES="100% Offline Grade 12 Scientific Chemistry (Chapters 1-6, 9, 10 — Chapters 7 & 8 Omitted) — Universal iPhone & iPad IPA (AltStore / Sideloadly / Xcode) + Signed Offline Android APK (ZERO INTERNET permission)."
+
+          ASSETS=("Kimya12-Kurdistan-iOS-iPadOS.ipa")
+          if [ -f "releases/Kimya12-Kurdistan-Offline.apk" ]; then
+            ASSETS+=("releases/Kimya12-Kurdistan-Offline.apk")
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$TITLE" --notes "$NOTES"
+          fi

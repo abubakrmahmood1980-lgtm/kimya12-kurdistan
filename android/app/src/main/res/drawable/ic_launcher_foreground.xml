@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle Benzene Hexagon Ring Behind Flask -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#2dd4bf"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="2.4"
+        android:pathData="M54,20 L82,36 L82,68 L54,84 L26,68 L26,36 Z" />
+
+    <!-- Erlenmeyer Flask Glass Outline -->
+    <path
+        android:fillColor="#1810b981"
+        android:strokeColor="#ecfdf5"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M43,27 L65,27 M46,27 L46,45 L29,73 Q26,79 33,79 L75,79 Q82,79 79,73 L62,45 L62,27" />
+
+    <!-- Glowing Emerald Liquid Inside Flask -->
+    <path
+        android:fillColor="#10b981"
+        android:pathData="M37,61 Q46,57 54,61 Q62,65 71,61 L77,72 Q80,76 74,76 L34,76 Q28,76 31,72 Z" />
+
+    <!-- Rising Chemistry Bubbles -->
+    <path
+        android:fillColor="#fef08a"
+        android:pathData="M48,65 A3.2,3.2 0 1,1 47.99,65 Z" />
+    <path
+        android:fillColor="#a7f3d0"
+        android:pathData="M58,54 A2.6,2.6 0 1,1 57.99,54 Z" />
+    <path
+        android:fillColor="#fbbf24"
+        android:pathData="M52,41 A2.4,2.4 0 1,1 51.99,41 Z" />
+</vector>

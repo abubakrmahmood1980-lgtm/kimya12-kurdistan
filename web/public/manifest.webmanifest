@@ -1,0 +1,27 @@
+{
+  "name": "کیمیای پۆلی ١٢ی زانستی — ئۆفلاین",
+  "short_name": "کیمیای ١٢",
+  "description": "پلاتفۆڕمی خۆفێرکردنی تەواوی کیمیای پۆلی ١٢ی زانستی (بەندەکانی ١ تا ٦، ٩ و ١٠ — بەندی ٧ و ٨ تەرکن) — ١٠٠٪ ئۆفلاین",
+  "dir": "rtl",
+  "lang": "ckb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061014",
+  "theme_color": "#061014",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

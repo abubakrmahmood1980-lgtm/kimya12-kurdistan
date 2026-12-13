@@ -1,0 +1,15 @@
+node_modules/
+web/node_modules/
+web/dist/
+web/release/
+android/build/
+android/keystore/
+android/release/
+android/app/src/main/assets/www/
+ios/build-ios/
+ios/Kimya12.xcodeproj/
+ios/Kimya12App/Resources/www/*
+!ios/Kimya12App/Resources/www/.gitkeep
+.DS_Store
+Thumbs.db
+*.log
