@@ -357,6 +357,8 @@ export const DiagramsPage: React.FC<DiagramsPageProps> = ({
       {/* Fullscreen Zoom Modal */}
       {fullscreen && (
         <div
+          className="tv-modal-scope"
+          role="dialog"
           style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(4, 10, 15, 0.92)', display: 'flex', flexDirection: 'column', padding: 20 }}
           onClick={() => setFullscreen(false)}
         >

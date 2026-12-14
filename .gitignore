@@ -13,3 +13,8 @@ ios/Kimya12App/Resources/www/*
 .DS_Store
 Thumbs.db
 *.log
+
+smart-tv/build/
+smart-tv/keystore/
+smart-tv/release/
+smart-tv/app/src/main/assets/www/

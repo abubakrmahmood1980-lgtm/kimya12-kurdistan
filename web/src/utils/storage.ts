@@ -60,6 +60,13 @@ export interface KimyaIOSBridge {
   haptic?: (style: HapticStyle) => void;
 }
 
+export interface KimyaTVBridge {
+  isTV?: () => boolean;
+  setTheme?: (theme: string) => void;
+  toggleCursorMode?: () => void;
+  exitApp?: () => void;
+}
+
 declare global {
   interface Window {
     kimyaDesktop?: {
@@ -72,7 +79,9 @@ declare global {
     };
     kimyaAndroid?: KimyaAndroidBridge;
     kimyaIOS?: KimyaIOSBridge;
+    kimyaTV?: KimyaTVBridge;
     __kimyaHandleBack?: () => boolean;
+    __kimyaTVKey?: (action: string) => boolean;
     __kimyaOnAndroidBackupImported?: (jsonStr: string) => void;
     __kimyaOnIOSBackupImported?: (jsonStr: string) => void;
   }

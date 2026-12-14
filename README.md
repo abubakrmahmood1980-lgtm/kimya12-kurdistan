@@ -25,7 +25,11 @@
 - فایلی **`Kimya12-Kurdistan-iOS-iPadOS.ipa`** لە بەشی **Releases** (یان **Actions Artifacts**) دابەزێنە و بە **AltStore**، **SideStore**، **Sideloadly**، یان **Xcode** دایبمەزرێنە لەسەر iPhone و iPad (iOS 15.0+، بە پاڵپشتی Split View، تەختەکلیلی ئایپاد `Cmd+K` / `Cmd+T`، AirPrint/PDF و هەڵگرتنی Backup لە Apple Files).
 
 #### ٣. ئەندرۆید (Android 7.0 – 16) — ئەپی واژۆکراوی ئۆفلاین `.apk`
-- فایلی **`releases/Kimya12-Kurdistan-Offline.apk`** (قەبارە `1.5 MB`، بێ هیچ مۆڵەتێکی ئینتەرنێت — **ZERO permissions!**) دابەزێنە و ڕاستەوخۆ دایبمەزرێنە.
+- فایلی **`releases/Kimya12-Kurdistan-Offline.apk`** (قەبارە `~1.6 MB`، بێ هیچ مۆڵەتێکی ئینتەرنێت — **ZERO permissions!**) دابەزێنە و ڕاستەوخۆ دایبمەزرێنە.
+
+#### ٤. تەلەفزیۆنی زیرەک (Smart TV — Android TV / Google TV / Fire TV / Samsung & LG)
+- **ئەپڵیکەیشنی خۆماڵی Android TV / Google TV / Fire TV (Leanback `.apk`):** فایلی **`releases/Kimya12-Kurdistan-SmartTV-Offline.apk`** دابەزێنە و بە فلاش میمۆری یان Send Files to TV دایبمەزرێنە؛ پشتگیری تەواوی ڕیمۆت کۆنتڕۆڵ (`▲▼◀▶`، `OK`، `BACK`، `CH±`، ژمارەکانی `1–4`)، بانەری فەرمی تەلەفزیۆن، دۆخی پڕشاشە، و **١٠٠٪ ئۆفلاین بێ هیچ مۆڵەتێکی ئینتەرنێت** دەکات!
+- **تەلەفزیۆنەکانی Samsung (Tizen) و LG (webOS):** لە وێبگەڕی تەلەفزیۆنەکەتدا لینکی GitHub Pages لەگەڵ **`?tv=1`** بکەرەوە (`https://abubakrmahmood1980-lgtm.github.io/kimya12-kurdistan/?tv=1`) بۆ کارکردنی تەواو بە ڕیمۆت کۆنتڕۆڵ و فۆنتی گەورەی ١٠-پێیی!
 
 </div>
 

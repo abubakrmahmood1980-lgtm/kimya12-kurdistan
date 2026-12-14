@@ -28,6 +28,7 @@ import {
   Check,
   X,
   Type,
+  Tv,
 } from 'lucide-react';
 import { CHAPTERS } from './data/chapters';
 import { DIAGRAMS_META } from './data/diagramsMeta';
@@ -57,6 +58,7 @@ import {
   updateStreak,
 } from './utils/storage';
 import { playClick, setAmbientSound } from './utils/soundEngine';
+import { detectSmartTVMode, installTVRemoteController } from './utils/tvNavigation';
 import { AmbientMode, ChapterId, ExamHistoryItem, ThemeId, UserProgress } from './types';
 
 // Install native Android -> kimyaDesktop adapter immediately on Android WebView
@@ -130,6 +132,7 @@ export function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isTvMode, setIsTvMode] = useState<boolean>(() => detectSmartTVMode());
   const [toast, setToast] = useState<string | null>(null);
 
   const mainScrollRef = useRef<HTMLDivElement>(null);
@@ -164,7 +167,48 @@ export function App() {
     if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[progress.theme] ?? '#061014');
     window.kimyaAndroid?.setTheme?.(progress.theme);
     window.kimyaIOS?.setTheme?.(progress.theme);
+    window.kimyaTV?.setTheme?.(progress.theme);
   }, [progress, hydrated]);
+
+  // Apply 10-foot Smart TV mode & 2D spatial D-Pad remote navigation
+  useEffect(() => {
+    document.documentElement.setAttribute('data-tv', isTvMode ? 'true' : 'false');
+    if (!isTvMode) return;
+
+    const tabOrder: TabKey[] = [
+      'dashboard',
+      'chapters',
+      'foundations',
+      'equations',
+      'diagrams',
+      'motion',
+      'solver',
+      'flashcards',
+      'predictions',
+      'exam',
+      'planner',
+    ];
+
+    return installTVRemoteController({
+      onBack: () => {
+        if (window.__kimyaHandleBack?.()) return true;
+        return false;
+      },
+      onChannelStep: (delta) => {
+        setTab((cur) => {
+          const i = tabOrder.indexOf(cur);
+          const next = tabOrder[(i + delta + tabOrder.length) % tabOrder.length];
+          mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+          return next;
+        });
+      },
+      onQuickDigit: (digit) => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: String(digit), bubbles: true }));
+      },
+      onToggleTools: () => setToolsOpen((v) => !v),
+      onToggleSearch: () => setSearchOpen((v) => !v),
+    });
+  }, [isTvMode]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -601,6 +645,26 @@ export function App() {
             <button
               type="button"
               className="btn btn-ghost"
+              style={{
+                padding: 7,
+                color: isTvMode ? 'var(--accent-gold)' : undefined,
+                background: isTvMode ? 'rgba(251, 191, 36, 0.14)' : undefined,
+              }}
+              onClick={() => {
+                setIsTvMode((v) => {
+                  const next = !v;
+                  showToast(next ? 'دۆخی تەلەفزیۆنی زیرەک (ڕیمۆت کۆنتڕۆڵ) چالاک کرا' : 'دۆخی ئاسایی چالاک کرا');
+                  return next;
+                });
+              }}
+              title="دۆخی تەلەفزیۆنی زیرەک (Smart TV Mode)"
+            >
+              <Tv size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-ghost"
               style={{ padding: 7 }}
               onClick={() => setThemeMenuOpen((v) => !v)}
               title="گۆڕینی ڕووکار (Theme)"
@@ -807,7 +871,8 @@ export function App() {
       {/* Global Search Modal */}
       {searchOpen && (
         <div
-          className="no-print"
+          className="no-print tv-modal-scope"
+          role="dialog"
           onClick={() => setSearchOpen(false)}
           style={{ position: 'fixed', inset: 0, zIndex: 160, background: 'rgba(4, 10, 15, 0.72)', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 70 }}
         >
@@ -869,6 +934,30 @@ export function App() {
 
       {/* Study Tools Drawer */}
       <StudyToolsDrawer open={toolsOpen} onClose={() => setToolsOpen(false)} />
+
+      {/* Smart TV Remote Hint Strip */}
+      {isTvMode && (
+        <div className="tv-remote-bar no-print" dir="rtl">
+          <span className="tv-remote-chip">
+            <span className="tv-remote-key">▲▼◀▶</span> جووڵە
+          </span>
+          <span className="tv-remote-chip">
+            <span className="tv-remote-key">OK</span> هەڵبژاردن
+          </span>
+          <span className="tv-remote-chip">
+            <span className="tv-remote-key">BACK</span> گەڕانەوە
+          </span>
+          <span className="tv-remote-chip">
+            <span className="tv-remote-key">CH ±</span> گۆڕینی بەش
+          </span>
+          <span className="tv-remote-chip">
+            <span className="tv-remote-key">1–4</span> وەڵامی خێرا
+          </span>
+          <span className="tv-remote-chip" style={{ color: '#fbbf24' }}>
+            SMART TV • ١٠٠٪ ئۆفلاین
+          </span>
+        </div>
+      )}
 
       {/* Toast Notification */}
       {toast && (
