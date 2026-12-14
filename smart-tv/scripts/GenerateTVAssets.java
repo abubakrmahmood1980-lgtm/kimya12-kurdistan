@@ -66,34 +66,41 @@ public class GenerateTVAssets {
         g.setColor(new Color(45, 212, 191, 90));
         g.drawRect(Math.max(4, w / 64), Math.max(4, h / 36), w - Math.max(8, w / 32), h - Math.max(8, h / 18));
 
-        // Chemistry Flask Emblem on Right Side (centered at x = 0.78*w, y = 0.50*h)
-        double iconSize = h * 0.78;
-        double ox = w * 0.78 - iconSize / 2.0;
+        // Chemistry Flask Emblem on Right Side (generous separation from left text)
+        double iconSize = h * 0.68;
+        double ox = w * 0.81 - iconSize / 2.0;
         double oy = h * 0.50 - iconSize / 2.0;
         drawFlaskEmblem(g, ox, oy, iconSize);
 
-        // Crisp Brand Typography on Left Side
+        // Crisp Brand Typography on Left Side (strictly measured so zero overlap!)
+        int leftX = (int) (w * 0.068);
         g.setColor(new Color(0x34, 0xd3, 0x99));
-        g.setFont(new Font("SansSerif", Font.BOLD, (int) (h * 0.105)));
-        g.drawString("KURDISTAN GRADE 12", (int) (w * 0.075), (int) (h * 0.30));
+        g.setFont(new Font("SansSerif", Font.BOLD, (int) (h * 0.088)));
+        g.drawString("KURDISTAN GRADE 12", leftX, (int) (h * 0.29));
 
         g.setColor(new Color(0xf0, 0xfd, 0xfa));
-        g.setFont(new Font("SansSerif", Font.BOLD, (int) (h * 0.23)));
-        g.drawString("KIMYA 12", (int) (w * 0.072), (int) (h * 0.57));
+        g.setFont(new Font("SansSerif", Font.BOLD, (int) (h * 0.215)));
+        g.drawString("KIMYA 12", leftX, (int) (h * 0.56));
 
-        // Gold Smart TV Offline Badge Pill
-        int pillX = (int) (w * 0.075);
-        int pillY = (int) (h * 0.67);
-        int pillW = (int) (w * 0.45);
-        int pillH = (int) (h * 0.175);
-        g.setColor(new Color(251, 191, 36, 40));
+        // Gold Smart TV Offline Badge Pill (dynamically sized to exact FontMetrics with crisp gap!)
+        Font pillFont = new Font("SansSerif", Font.BOLD, (int) (h * 0.064));
+        g.setFont(pillFont);
+        FontMetrics fm = g.getFontMetrics();
+        String badgeText = "SMART TV  •  100% OFFLINE";
+        int padX = (int) (w * 0.026);
+        int pillW = fm.stringWidth(badgeText) + padX * 2;
+        int pillH = (int) (h * 0.16);
+        int pillX = leftX;
+        int pillY = (int) (h * 0.685);
+
+        g.setColor(new Color(251, 191, 36, 38));
         g.fillRoundRect(pillX, pillY, pillW, pillH, pillH, pillH);
         g.setColor(new Color(0xfb, 0xbf, 0x24));
         g.setStroke(new BasicStroke((float) Math.max(1.2, h * 0.01)));
         g.drawRoundRect(pillX, pillY, pillW, pillH, pillH, pillH);
 
-        g.setFont(new Font("SansSerif", Font.BOLD, (int) (h * 0.088)));
-        g.drawString("SMART TV  •  100% OFFLINE", pillX + (int) (w * 0.028), pillY + (int) (pillH * 0.68));
+        int textY = pillY + (pillH - fm.getHeight()) / 2 + fm.getAscent();
+        g.drawString(badgeText, pillX + padX, textY);
 
         g.dispose();
         return img;
